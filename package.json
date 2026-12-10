@@ -1,0 +1,134 @@
+{
+  "name": "siba-canopy",
+  "version": "1.0.0",
+  "description": "SIBA Canopy — desktop app for SIBA AI (chat.siba.az + local SIBA models) for Windows, macOS, Linux and Raspberry Pi.",
+  "main": "src/main.js",
+  "author": "Aghasalim Mustafazada <info@siba.az>",
+  "license": "Apache-2.0",
+  "homepage": "https://aghasalim.github.io/siba-canopy/",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win nsis portable --x64 --publish never",
+    "build:mac": "electron-builder --mac dmg zip --arm64 --x64 --publish never",
+    "build:linux": "electron-builder --linux AppImage deb --x64 --arm64 --armv7l --publish never"
+  },
+  "devDependencies": {
+    "electron": "^35.1.5",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "az.siba.canopy",
+    "productName": "SIBA Canopy",
+    "copyright": "Copyright © 2026 SIBA (SÜNİ İNTELLEKT BİZNES AVTOMATLAŞDIRMA MMC)",
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "artifactName": "SIBA-Canopy-${version}-${arch}-Setup.${ext}",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "SIBA Canopy",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico"
+    },
+    "portable": {
+      "artifactName": "SIBA-Canopy-${version}-${arch}-Portable.${ext}"
+    },
+    "mac": {
+      "icon": "build/icon.png",
+      "category": "public.app-category.productivity",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "SIBA-Canopy-${version}-mac-${arch}.${ext}",
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "identity": "-"
+    },
+    "dmg": {
+      "title": "SIBA Canopy ${version}",
+      "window": {
+        "width": 540,
+        "height": 380
+      },
+      "contents": [
+        {
+          "x": 140,
+          "y": 190
+        },
+        {
+          "x": 400,
+          "y": 190,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    },
+    "linux": {
+      "icon": "build/icon.png",
+      "category": "Utility",
+      "maintainer": "SIBA <info@siba.az>",
+      "synopsis": "SIBA AI desktop app",
+      "artifactName": "SIBA-Canopy-${version}-linux-${arch}.${ext}",
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64",
+            "arm64",
+            "armv7l"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64",
+            "arm64",
+            "armv7l"
+          ]
+        }
+      ]
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aghasalim/siba-canopy.git"
+  }
+}
