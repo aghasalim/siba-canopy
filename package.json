@@ -1,6 +1,6 @@
 {
   "name": "siba-canopy",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "SIBA Canopy — desktop app for SIBA AI (chat.siba.az + local SIBA models) for Windows, macOS, Linux and Raspberry Pi.",
   "main": "src/main.js",
   "author": "Aghasalim Mustafazada <info@siba.az>",
