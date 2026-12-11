@@ -1,6 +1,6 @@
 {
   "name": "siba-canopy",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "SIBA Canopy — desktop app for SIBA AI (chat.siba.az + local SIBA models) for Windows, macOS, Linux and Raspberry Pi.",
   "main": "src/main.js",
   "author": "Aghasalim Mustafazada <info@siba.az>",
@@ -46,7 +46,7 @@
       ]
     },
     "nsis": {
-      "artifactName": "SIBA-Canopy-${version}-${arch}-Setup.${ext}",
+      "artifactName": "SIBA-Canopy-${arch}-Setup.${ext}",
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
@@ -56,7 +56,7 @@
       "uninstallerIcon": "build/icon.ico"
     },
     "portable": {
-      "artifactName": "SIBA-Canopy-${version}-${arch}-Portable.${ext}"
+      "artifactName": "SIBA-Canopy-${arch}-Portable.${ext}"
     },
     "mac": {
       "icon": "build/icon.png",
@@ -77,13 +77,13 @@
           ]
         }
       ],
-      "artifactName": "SIBA-Canopy-${version}-mac-${arch}.${ext}",
+      "artifactName": "SIBA-Canopy-mac-${arch}.${ext}",
       "hardenedRuntime": true,
       "gatekeeperAssess": false,
       "identity": "-"
     },
     "dmg": {
-      "title": "SIBA Canopy ${version}",
+      "title": "SIBA Canopy",
       "window": {
         "width": 540,
         "height": 380
@@ -99,14 +99,15 @@
           "type": "link",
           "path": "/Applications"
         }
-      ]
+      ],
+      "background": "build/background.png"
     },
     "linux": {
       "icon": "build/icon.png",
       "category": "Utility",
       "maintainer": "SIBA <info@siba.az>",
       "synopsis": "SIBA AI desktop app",
-      "artifactName": "SIBA-Canopy-${version}-linux-${arch}.${ext}",
+      "artifactName": "SIBA-Canopy-linux-${arch}.${ext}",
       "target": [
         {
           "target": "AppImage",
